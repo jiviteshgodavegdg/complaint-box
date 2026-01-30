@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Complaint Box</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Digital Complaint Box</h1>
+            <p>Accountability-Focused - Track Campus Issues Until Resolution</p>
+            <div class="accountability-note">
+                ⚠️ All complaints are tracked with timestamps. We monitor resolution time.
+            </div>
+
+            <div class="alerts-row">
+                <div class="left-panel">
+                    <div class="active-alerts">Active Alerts: <span id="alertCount">—</span></div>
+                    <div class="escalation-note">Unresolved complaints auto-highlighted</div>
+                </div>
+                <div class="controls">
+                    <div class="category-tabs" id="categoryTabs">
+                        <button class="tab-btn active" data-category="all">All</button>
+                        <button class="tab-btn" data-category="Infrastructure">Infrastructure</button>
+                        <button class="tab-btn" data-category="Hostel">Hostel</button>
+                        <button class="tab-btn" data-category="Academic">Academic</button>
+                        <button class="tab-btn" data-category="Other">Other</button>
+                    </div>
+                    <label class="urgent-toggle"><input type="checkbox" id="urgentOnly"> Show only URGENT</label>
+                    <label class="public-toggle"><input type="checkbox" id="publicOnly"> Visible to everyone</label>
+                </div>
+            </div>
+        </header>
+        <div class="main-grid">
+            <!-- Left: Alerts / List (primary) -->
+            <section class="list-section left">
+                <h2>Active Complaints</h2>
+                <div id="requestsList" class="requests-list">
+                    <p class="loading">Loading complaints...</p>
+                </div>
+            </section>
+
+            <!-- Right: Submit Form (compact) -->
+            <aside class="form-panel right">
+                <h3>Submit Complaint</h3>
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label for="studentName">Name *</label>
+                        <input type="text" id="studentName" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <input type="text" id="department" required placeholder="e.g., Computer Science">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severity">Severity</label>
+                        <select id="severity" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><input type="checkbox" id="isPublic" checked> Visible to everyone (public)</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" required placeholder="Describe the issue" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Report Issue</button>
+                </form>
+                <div class="help-note">Tip: Complaints older than 7 days are auto-marked high priority in this UI.</div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
+    
+    <!-- Details Modal -->
+    <div id="detailsModal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close="true"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close aria-label="Close">✕</button>
+            <h3 class="modal-title">Complaint Details</h3>
+            <div class="modal-meta"></div>
+            <div class="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn-quiet" data-close>Close</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
